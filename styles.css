@@ -1,0 +1,576 @@
+/* =============================================
+   MYKONOS — Premium Parfum Brand
+   BLUEISH COLOR SCHEME
+   Complete External CSS
+   ============================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f0f5fa;
+    font-family: 'Inter', sans-serif;
+    color: #1a2a3a;
+    line-height: 1.4;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* ========== NAVBAR ========== */
+/* ========== STICKY NAVBAR ========== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #c8dae8;
+    flex-wrap: wrap;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    background-color: #f0f5fa;
+    z-index: 1000;
+    transition: padding 0.3s ease;
+}
+
+/* Optional: Shrink navbar slightly when scrolling */
+.navbar.scrolled {
+    padding: 12px 0;
+    box-shadow: 0 4px 12px rgba(26, 74, 110, 0.08);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #1a4a6e;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #2a5575;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: #1a6e9e;
+}
+
+/* ========== HERO PRODUCT SECTION ========== */
+.hero-product {
+    background: linear-gradient(135deg, #e3eef7 0%, #d0e2ef 100%);
+    border-radius: 32px;
+    padding: 48px 56px;
+    margin: 40px 0 56px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.hero-product-info {
+    flex: 1;
+    min-width: 240px;
+}
+
+.hero-product-name {
+    font-size: 3.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: #1a4a6e;
+    margin-bottom: 12px;
+}
+
+.hero-product-type {
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #3f7b9e;
+    margin-bottom: 16px;
+}
+
+.hero-product-brand {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #2a5a7a;
+    margin-bottom: 8px;
+}
+
+.hero-product-size {
+    font-size: 0.85rem;
+    color: #5a7a94;
+    font-weight: 400;
+}
+
+.hero-product-image {
+    flex: 0.8;
+    min-width: 200px;
+    text-align: center;
+}
+
+.hero-product-image svg {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ========== PRODUCT SECTION ========== */
+.products-section {
+    padding: 16px 0 48px 0;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 40px;
+    letter-spacing: -0.3px;
+    color: #1a4a6e;
+}
+
+.collection-subtitle {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 48px 0 24px 0;
+    color: #2a5a7a;
+    letter-spacing: -0.3px;
+}
+
+/* Product Grid - 4 columns on desktop */
+/* Change this - around line 112 */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;  /* CHANGE THIS from 28px to 16px */
+    margin-bottom: 20px;
+}
+
+/* Product Card Styling */
+.product-card {
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-align: center;
+    padding-bottom: 20px;
+    width: 100%;
+    max-width: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(26, 74, 110, 0.12);
+}
+
+.product-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #eef3f8;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.product-card:hover .product-image svg {
+    transform: scale(1.02);
+}
+
+/* Change this section - around line 145-155 */
+.product-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1a3a52;
+    margin-bottom: 4px;
+    letter-spacing: -0.2px;
+    white-space: normal;  /* CHANGE THIS from "nowrap" to "normal" */
+    word-break: break-word;  /* ADD THIS */
+    padding: 0 8px;
+    line-height: 1.3;  /* ADD THIS for better spacing */
+}
+
+.product-sub {
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: #6a8aa8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.product-brand {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #4a7a9e;
+    margin-bottom: 4px;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 48px 0 64px 0;
+    border-top: 1px solid #c8dae8;
+    margin-top: 40px;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 150px;
+}
+
+.footer-col h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #1a4a6e;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col li {
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    color: #3a607a;
+}
+
+.footer-col a {
+    text-decoration: none;
+    color: #3a607a;
+    transition: color 0.2s;
+}
+
+.footer-col a:hover {
+    color: #1a6e9e;
+}
+
+.social-links li a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Newsletter mini in footer */
+.newsletter-mini {
+    margin-top: 8px;
+}
+
+.newsletter-mini p {
+    font-size: 0.85rem;
+    color: #5a7a94;
+    margin-bottom: 10px;
+}
+
+.input-small {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.input-small input {
+    padding: 10px 14px;
+    border: 1px solid #b8cfdf;
+    border-radius: 40px;
+    font-size: 0.8rem;
+    flex: 1;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    background: #ffffff;
+    transition: border-color 0.2s;
+}
+
+.input-small input:focus {
+    border-color: #4a8ab0;
+}
+
+.input-small button {
+    background: #1a5a7e;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 40px;
+    font-weight: 500;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: 'Inter', sans-serif;
+}
+
+.input-small button:hover {
+    background: #0e4260;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 30px;
+    }
+    
+    .hero-product {
+        padding: 40px 40px;
+    }
+    
+    .hero-product-name {
+        font-size: 2.6rem;
+    }
+    
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+    
+    .product-name {
+        font-size: 0.85rem;
+        white-space: normal;
+    }
+
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 24px;
+    }
+    
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .nav-links {
+        gap: 1.8rem;
+        flex-wrap: wrap;
+    }
+    
+    .hero-product {
+        flex-direction: column;
+        text-align: center;
+        padding: 32px 24px;
+    }
+    
+    .hero-product-name {
+        font-size: 2.2rem;
+    }
+    
+    .hero-product-info {
+        text-align: center;
+    }
+    
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    
+    .section-title {
+        font-size: 1.6rem;
+        margin-bottom: 28px;
+    }
+    
+    .collection-subtitle {
+        font-size: 1.3rem;
+        margin: 32px 0 20px 0;
+    }
+    
+    .footer {
+        flex-direction: column;
+        gap: 32px;
+    }
+    
+    .footer-col {
+        min-width: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 20px;
+    }
+    
+    .hero-product-name {
+        font-size: 1.8rem;
+    }
+    
+    .hero-product {
+        padding: 24px 20px;
+        margin: 24px 0 40px 0;
+    }
+    
+    .product-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+    
+    .section-title {
+        font-size: 1.4rem;
+        text-align: center;
+    }
+    
+    .collection-subtitle {
+        font-size: 1.2rem;
+        text-align: center;
+    }
+    
+    .input-small {
+        flex-direction: column;
+    }
+    
+    .input-small button {
+        width: 100%;
+    }
+    
+    .navbar {
+        align-items: center;
+        text-align: center;
+    }
+    
+    .nav-links {
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+/* ========== PRODUCT MODAL ========== *//* MODAL STYLES */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #1a4a6e, #2a6a8e);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 20px 20px 0 0;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.modal-header .modal-sub {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    margin-top: 5px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 28px;
+    cursor: pointer;
+    color: white;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-image {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.modal-image img {
+    max-width: 150px;
+    height: auto;
+}
+
+.modal-description {
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.modal-details {
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.detail-label {
+    font-weight: bold;
+    color: #1a4a6e;
+}
+
+.detail-value {
+    color: #555;
+}
+
+.modal-footer {
+    padding: 15px 20px 20px;
+    text-align: center;
+}
+
+.close-btn {
+    background: #1a5a7e;
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.close-btn:hover {
+    background: #0e4260;
+}

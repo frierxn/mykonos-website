@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYKONOS Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Inter', sans-serif;
+        background: #f0f5fa;
+        color: #1a2a3a;
+    }
+    
+    .admin-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 40px;
+    }
+    
+    .admin-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    
+    .admin-header h1 {
+        font-size: 2rem;
+        color: #1a4a6e;
+    }
+    
+    .admin-header p {
+        color: #5a7a94;
+        margin-top: 8px;
+    }
+    
+    .login-box {
+        max-width: 400px;
+        margin: 100px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 24px;
+        text-align: center;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+    
+    .login-box input {
+        width: 100%;
+        padding: 14px;
+        margin: 16px 0;
+        border: 1px solid #c8dae8;
+        border-radius: 12px;
+        font-family: 'Inter', sans-serif;
+    }
+    
+    .login-box button {
+        background: #1a5a7e;
+        color: white;
+        border: none;
+        padding: 14px 32px;
+        border-radius: 40px;
+        font-weight: 600;
+        cursor: pointer;
+        width: 100%;
+    }
+    
+    .tabs {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 32px;
+        border-bottom: 2px solid #c8dae8;
+        padding-bottom: 12px;
+        flex-wrap: wrap;
+    }
+    
+    .tab-btn {
+        background: none;
+        border: none;
+        padding: 12px 28px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        color: #5a7a94;
+        border-radius: 40px;
+        transition: all 0.2s;
+    }
+    
+    .tab-btn.active {
+        background: #1a5a7e;
+        color: white;
+    }
+    
+    .tab-content {
+        display: none;
+    }
+    
+    .tab-content.active {
+        display: block;
+    }
+    
+    .stats {
+        display: flex;
+        gap: 24px;
+        margin-bottom: 32px;
+        flex-wrap: wrap;
+    }
+    
+    .stat-card {
+        background: white;
+        padding: 24px;
+        border-radius: 20px;
+        flex: 1;
+        min-width: 150px;
+        text-align: center;
+        border: 1px solid #c8dae8;
+    }
+    
+    .stat-card h3 {
+        font-size: 2rem;
+        color: #1a4a6e;
+    }
+    
+    .data-table {
+        background: white;
+        border-radius: 20px;
+        overflow-x: auto;
+        border: 1px solid #c8dae8;
+        max-width: 100%;
+    }
+    
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 600px;
+    }
+    
+    th, td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #e8f0f6;
+        word-wrap: break-word;
+        vertical-align: top;
+    }
+    
+    /* Message column specific */
+    td:nth-child(5) {
+        max-width: 300px;
+        word-break: break-all;
+        white-space: normal;
+        line-height: 1.4;
+    }
+    
+    th {
+        background: #e8f0f6;
+        font-weight: 600;
+        color: #1a4a6e;
+    }
+    
+    .status-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 40px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+    
+    .status-unread {
+        background: #dc3545;
+        color: white;
+    }
+    
+    .status-read {
+        background: #28a745;
+        color: white;
+    }
+    
+    .mark-read-btn {
+        background: #1a5a7e;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 0.75rem;
+    }
+    
+    .logout-btn {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #dc3545;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 40px;
+        cursor: pointer;
+        font-weight: 600;
+        z-index: 100;
+    }
+    
+    @media (max-width: 768px) {
+        .admin-container { padding: 20px; }
+        .stats { flex-direction: column; }
+        th, td { padding: 8px; font-size: 0.75rem; }
+        .tabs { flex-direction: column; }
+        td:nth-child(5) { max-width: 150px; }
+    }
+</style>
+    </style>
+</head>
+<body>
+    <div id="adminApp">
+        <!-- Login Screen -->
+        <div id="loginScreen" class="login-box">
+            <h2>Admin Login</h2>
+            <p style="color: #5a7a94; margin-bottom: 24px;">Enter password to access database</p>
+            <input type="password" id="adminPassword" placeholder="Password">
+            <button onclick="login()">Login</button>
+        </div>
+        
+        <!-- Admin Panel -->
+        <div id="adminPanel" style="display: none;">
+            <button class="logout-btn" onclick="logout()">Logout</button>
+            <div class="admin-container">
+                <div class="admin-header">
+                    <h1>MYKONOS Database Admin</h1>
+                    <p>View and manage contact messages & newsletter subscribers</p>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <i class="fas fa-envelope" style="font-size: 2rem; color: #4a7a9e;"></i>
+                        <h3 id="contactCount">0</h3>
+                        <p>Total Messages</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-envelope-open-text" style="font-size: 2rem; color: #4a7a9e;"></i>
+                        <h3 id="unreadCount">0</h3>
+                        <p>Unread Messages</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users" style="font-size: 2rem; color: #4a7a9e;"></i>
+                        <h3 id="newsletterCount">0</h3>
+                        <p>Newsletter Subscribers</p>
+                    </div>
+                </div>
+                
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchTab('contacts')">📧 Contact Messages</button>
+                    <button class="tab-btn" onclick="switchTab('newsletters')">📬 Newsletter Subscribers</button>
+                </div>
+                
+                <div id="contactsTab" class="tab-content active">
+                    <div class="data-table">
+                        <table>
+                            <thead>
+                                <tr><th>Date</th><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Status</th><th>Action</th></tr>
+                            </thead>
+                            <tbody id="contactsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div id="newslettersTab" class="tab-content">
+                    <div class="data-table">
+                        <table>
+                            <thead>
+                                <tr><th>Date</th><th>Email</th><th>Status</th></tr>
+                            </thead>
+                            <tbody id="newslettersTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="firebase-config.js"></script>
+    <script>
+        const ADMIN_PASSWORD = 'mykonos123';
+        
+        function login() {
+            const password = document.getElementById('adminPassword').value;
+            if (password === ADMIN_PASSWORD) {
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+                loadData();
+            } else {
+                alert('Wrong password!');
+            }
+        }
+        
+        function logout() {
+            document.getElementById('loginScreen').style.display = 'block';
+            document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('adminPassword').value = '';
+        }
+        
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            
+            if (tab === 'contacts') {
+                document.getElementById('contactsTab').classList.add('active');
+                document.querySelector('.tab-btn:first-child').classList.add('active');
+            } else {
+                document.getElementById('newslettersTab').classList.add('active');
+                document.querySelector('.tab-btn:last-child').classList.add('active');
+            }
+        }
+        
+        async function loadData() {
+            const contactsSnapshot = await db.collection('contacts').orderBy('timestamp', 'desc').get();
+            const contacts = [];
+            let unread = 0;
+            
+            contactsSnapshot.forEach(doc => {
+                const data = doc.data();
+                contacts.push({ id: doc.id, ...data });
+                if (data.status === 'unread') unread++;
+            });
+            
+            document.getElementById('contactCount').textContent = contacts.length;
+            document.getElementById('unreadCount').textContent = unread;
+            
+            const contactsTable = document.getElementById('contactsTable');
+            contactsTable.innerHTML = contacts.map(contact => `
+                <tr>
+                    <td>${contact.timestamp ? new Date(contact.timestamp.toDate()).toLocaleString() : 'N/A'}</td>
+                    <td>${escapeHtml(contact.name)}</td>
+                    <td>${escapeHtml(contact.email)}</td>
+                    <td>${escapeHtml(contact.subject)}</td>
+                    <td style="max-width: 250px;">${escapeHtml(contact.message)}</td>
+                    <td><span class="status-badge ${contact.status === 'unread' ? 'status-unread' : 'status-read'}">${contact.status}</span></td>
+                    <td>${contact.status === 'unread' ? `<button class="mark-read-btn" onclick="markAsRead('${contact.id}')">Mark Read</button>` : '✓'}</td>
+                </tr>
+            `).join('');
+            
+            const newsletterSnapshot = await db.collection('newsletters').orderBy('subscribedAt', 'desc').get();
+            const newsletters = [];
+            newsletterSnapshot.forEach(doc => newsletters.push({ id: doc.id, ...doc.data() }));
+            document.getElementById('newsletterCount').textContent = newsletters.length;
+            
+            const newslettersTable = document.getElementById('newslettersTable');
+            newslettersTable.innerHTML = newsletters.map(sub => `
+                <tr>
+                    <td>${sub.subscribedAt ? new Date(sub.subscribedAt.toDate()).toLocaleString() : 'N/A'}</td>
+                    <td>${escapeHtml(sub.email)}</td>
+                    <td><span class="status-badge status-read">Active</span></td>
+                </tr>
+            `).join('');
+        }
+        
+        async function markAsRead(docId) {
+            await db.collection('contacts').doc(docId).update({ status: 'read' });
+            loadData();
+        }
+        
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

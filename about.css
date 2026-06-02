@@ -1,0 +1,375 @@
+/* =============================================
+   MYKONOS — About Us Page
+   Blueish Color Scheme
+   ============================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f0f5fa;
+    font-family: 'Inter', sans-serif;
+    color: #1a2a3a;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* ========== NAVBAR ========== */
+/* ========== STICKY NAVBAR ========== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #c8dae8;
+    flex-wrap: wrap;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    background-color: #f0f5fa;
+    z-index: 1000;
+    transition: padding 0.3s ease;
+}
+
+/* Optional: Shrink navbar slightly when scrolling */
+.navbar.scrolled {
+    padding: 12px 0;
+    box-shadow: 0 4px 12px rgba(26, 74, 110, 0.08);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #1a4a6e;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #2a5575;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #1a6e9e;
+}
+
+/* ========== ABOUT HERO ========== */
+.about-hero {
+    text-align: center;
+    padding: 64px 0 40px 0;
+}
+
+.about-hero h1 {
+    font-size: 3.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #1a4a6e;
+    margin-bottom: 20px;
+}
+
+.about-hero .tagline {
+    font-size: 1.2rem;
+    color: #3f7b9e;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+}
+
+.about-hero .divider {
+    width: 80px;
+    height: 3px;
+    background: #8aadc7;
+    margin: 0 auto 32px;
+}
+
+.about-hero p {
+    max-width: 750px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    color: #4a6a84;
+    line-height: 1.7;
+}
+
+/* ========== BRAND STORY ========== */
+.brand-story {
+    display: flex;
+    gap: 56px;
+    align-items: center;
+    margin: 64px 0;
+    flex-wrap: wrap;
+}
+
+.story-text {
+    flex: 1.2;
+    min-width: 280px;
+}
+
+.story-text h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: #1a4a6e;
+    letter-spacing: -0.3px;
+}
+
+.story-text p {
+    color: #4a6a84;
+    margin-bottom: 20px;
+    line-height: 1.7;
+}
+
+.story-image {
+    flex: 1;
+    min-width: 280px;
+    background: #e3edf5;
+    border-radius: 28px;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.story-image svg {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ========== VALUES SECTION ========== */
+.values-section {
+    background: #e8f0f6;
+    border-radius: 40px;
+    padding: 64px 48px;
+    margin: 48px 0;
+}
+
+.values-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 48px;
+    color: #1a4a6e;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.value-card {
+    text-align: center;
+    padding: 24px 16px;
+}
+
+.value-icon {
+    font-size: 2.8rem;
+    color: #4a7a9e;
+    margin-bottom: 20px;
+}
+
+.value-card h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #1a4a6e;
+}
+
+.value-card p {
+    font-size: 0.9rem;
+    color: #5a7a94;
+    line-height: 1.6;
+}
+
+/* ========== JOURNEY SECTION ========== */
+.journey-section {
+    margin: 64px 0;
+}
+
+.journey-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 48px;
+    color: #1a4a6e;
+}
+
+.journey-items {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.journey-item {
+    flex: 1;
+    min-width: 200px;
+    text-align: center;
+    padding: 28px 16px;
+    background: #ffffff;
+    border-radius: 24px;
+    border: 1px solid #c8dae8;
+    transition: all 0.3s;
+}
+
+.journey-item:hover {
+    transform: translateY(-5px);
+    border-color: #8aadc7;
+    box-shadow: 0 12px 24px rgba(26, 74, 110, 0.08);
+}
+
+.year {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #4a7a9e;
+    margin-bottom: 12px;
+}
+
+.journey-item h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #1a4a6e;
+}
+
+.journey-item p {
+    font-size: 0.85rem;
+    color: #6a8aa8;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 48px 0 64px 0;
+    border-top: 1px solid #c8dae8;
+    margin-top: 40px;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 150px;
+}
+
+.footer-col h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #1a4a6e;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col li {
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    color: #3a607a;
+}
+
+.footer-col a {
+    text-decoration: none;
+    color: #3a607a;
+    transition: color 0.2s;
+}
+
+.footer-col a:hover {
+    color: #1a6e9e;
+}
+
+.social-links li a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.newsletter-mini {
+    margin-top: 8px;
+}
+
+.newsletter-mini p {
+    font-size: 0.85rem;
+    color: #5a7a94;
+    margin-bottom: 10px;
+}
+
+.input-small {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.input-small input {
+    padding: 10px 14px;
+    border: 1px solid #b8cfdf;
+    border-radius: 40px;
+    font-size: 0.8rem;
+    flex: 1;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    background: #ffffff;
+}
+
+.input-small input:focus {
+    border-color: #4a8ab0;
+}
+
+.input-small button {
+    background: #1a5a7e;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 40px;
+    font-weight: 500;
+    font-size: 0.75rem;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+}
+
+.input-small button:hover {
+    background: #0e4260;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+    .container { padding: 0 30px; }
+    .values-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-hero h1 { font-size: 2.6rem; }
+}
+
+@media (max-width: 768px) {
+    .container { padding: 0 24px; }
+    .navbar { flex-direction: column; align-items: flex-start; }
+    .nav-links { gap: 1.8rem; flex-wrap: wrap; }
+    .about-hero h1 { font-size: 2rem; }
+    .brand-story { flex-direction: column; }
+    .values-grid { grid-template-columns: 1fr; }
+    .journey-items { flex-direction: column; align-items: center; }
+    .journey-item { width: 100%; max-width: 320px; }
+    .footer { flex-direction: column; gap: 32px; }
+}
+
+@media (max-width: 480px) {
+    .container { padding: 0 20px; }
+    .values-section { padding: 40px 24px; }
+    .input-small { flex-direction: column; }
+    .input-small button { width: 100%; }
+}

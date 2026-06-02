@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <title>MYKONOS | Products</title>
+
+    <!-- Font Awesome for icons -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="product.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="navbar">
+        <div class="logo">MYKONOS</div>
+        <div class="nav-links">
+          <a href="index.html">HOME</a>
+          <a href="about.html">ABOUT US</a>
+          <a href="product.html" class="active">PRODUCT</a>
+          <a href="contact.html">CONTACT US</a>
+        </div>
+      </div>
+
+      <div class="page-hero">
+        <h1>Our Fragrances</h1>
+        <p>Discover the perfect scent that tells your story</p>
+      </div>
+
+      <div class="products-section">
+        <div class="section-title">Signature Collection</div>
+        <div class="product-grid">
+          <!-- Product 1: Dreamscape -->
+          <div class="product-card" data-product="dreamscape">
+            <div class="product-image">
+              <img src="image3.png" alt="Dreamscape" style="width: 100%; height: 100%; object-fit: contain" />
+            </div>
+            <div class="product-name">Dreamscape</div>
+            <div class="product-sub">Extrait de Parfum</div>
+            <div class="product-brand">MYKONOS</div>
+          </div>
+
+          <!-- Product 2: APHRODITE -->
+          <div class="product-card" data-product="aphrodite">
+            <div class="product-image">
+              <img src="parfum2.png" alt="APHRODITE" style="width: 100%; height: 100%; object-fit: contain" />
+            </div>
+            <div class="product-name">APHRODITE</div>
+            <div class="product-sub">Extrait de Parfum</div>
+            <div class="product-brand">MYKONOS</div>
+          </div>
+
+          <!-- Product 3: MYKONOS Eau de Parfum -->
+          <div class="product-card" data-product="mykonos">
+            <div class="product-image">
+              <img src="parfum3.png" alt="MYKONOS Eau de Parfum" style="width: 100%; height: 100%; object-fit: contain" />
+            </div>
+            <div class="product-name">MYKONOS</div>
+            <div class="product-sub">Eau de Parfum</div>
+            <div class="product-brand">MYKONOS</div>
+          </div>
+
+          <!-- Product 4: Berry Caramel Pancake -->
+          <div class="product-card" data-product="berry">
+            <div class="product-image">
+              <img src="parfum4.png" alt="Berry Caramel Pancake" style="width: 100%; height: 100%; object-fit: contain" />
+            </div>
+            <div class="product-name">Berry Caramel Pancake</div>
+            <div class="product-sub">Eau de Parfum</div>
+            <div class="product-brand">MYKONOS</div>
+          </div>
+
+          <!-- Product 5: Black -->
+          <div class="product-card" data-product="black">
+            <div class="product-image">
+              <img src="parfum5.png" alt="Black" style="width: 100%; height: 100%; object-fit: contain" />
+            </div>
+            <div class="product-name">Black</div>
+            <div class="product-sub">Extrait de Parfum</div>
+            <div class="product-brand">MYKONOS</div>
+          </div>
+
+          <!-- Product 6: BONFIRE -->
+          <div class="product-card" data-product="bonfire">
+            <div class="product-image">
+              <img src="parfum6.png" alt="BONFIRE" style="width: 100%; height: 100%; object-fit: contain" />
+            </div>
+            <div class="product-name">BONFIRE</div>
+            <div class="product-sub">Extrait de Parfum</div>
+            <div class="product-brand">MYKONOS</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="footer-col">
+          <h4>MYKONOS</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="product.html">Product</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Our Contact</h4>
+          <ul>
+            <li>+62 857-8021-8514</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect With Us</h4>
+          <ul class="social-links">
+            <li>
+              <a href="https://www.instagram.com/officialmykonos/"><i class="fab fa-instagram"></i> Instagram</a>
+            </li>
+            <li>
+              <a href="https://www.tiktok.com/@mykonosofficial"><i class="fab fa-tiktok"></i> Tiktok</a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get On The List</h4>
+          <div class="newsletter-mini">
+            <p>Subscribe for new drops & offers</p>
+            <div class="input-small">
+              <input type="email" placeholder="Your email" />
+              <button>Submit</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL POPUP -->
+    <div id="productModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <span class="close-modal">&times;</span>
+          <h2 id="modalTitle">Dreamscape</h2>
+          <div class="modal-sub" id="modalSub">Extrait de Parfum</div>
+        </div>
+        <div class="modal-body">
+          <div class="modal-image">
+            <img id="modalImage" src="" alt="Product" />
+          </div>
+          <div class="modal-description" id="modalDescription">
+            <!-- Description will go here -->
+          </div>
+          <div class="modal-details">
+            <div class="detail-row">
+              <span class="detail-label">Brand</span>
+              <span class="detail-value">MYKONOS</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Fragrance Family</span>
+              <span class="detail-value" id="modalFamily">Woody Floral</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Size</span>
+              <span class="detail-value">50ml / 100ml</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="close-btn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="newsletter.js"></script>
+  </body>
+</html>

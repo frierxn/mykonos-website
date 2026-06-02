@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MYKONOS | About Us</title>
+    
+    <!-- Font Awesome for icons -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="about.css">
+    <style>
+        /* Additional style to make image fit perfectly in the card */
+        .story-image {
+            flex: 1;
+            min-width: 280px;
+            background: #e3edf5;
+            border-radius: 28px;
+            padding: 0;
+            text-align: center;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">MYKONOS</div>
+            <div class="nav-links">
+                <a href="index.html">HOME</a>
+                <a href="about.html" class="active">ABOUT US</a>
+                <a href="product.html">PRODUCT</a>
+                <a href="contact.html">CONTACT US</a>
+            </div>
+        </div>
+
+        <div class="about-hero">
+            <h1>About MYKONOS</h1>
+            <div class="tagline">Luxury Fragrance · Artisan Soul</div>
+            <div class="divider"></div>
+            <p>We believe that every aroma holds a story — and your story begins with MYKONOS. Born from a passion for refined elegance, we craft scents that become part of your identity.</p>
+        </div>
+
+        <div class="brand-story">
+            <div class="story-text">
+                <h2>Our Story</h2>
+                <p>MYKONOS was founded with a singular vision: to create extraordinary fragrances that capture the essence of timeless sophistication. Inspired by the azure waters and golden light of the Greek islands, each scent is a journey — an olfactory memory waiting to be worn.</p>
+                <p>What sets MYKONOS apart is our commitment to quality without compromise. We source the finest ingredients from around the world, blending traditional perfumery craftsmanship with modern innovation.</p>
+                <p>From daily rituals to life's most memorable moments, MYKONOS is your silent companion — leaving an unforgettable impression with every step.</p>
+            </div>
+            <div class="story-image">
+                <img src="mykonos-di-transmart-kokas-5_169.jpeg" alt="MYKONOS Brand Image">
+            </div>
+        </div>
+
+        <div class="values-section">
+            <h2>Our Core Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Sustainable Luxury</h3>
+                    <p>We ethically source ingredients and use eco-conscious packaging, because true beauty respects the planet.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-hand-sparkles"></i></div>
+                    <h3>Artisan Craftsmanship</h3>
+                    <p>Each fragrance is meticulously blended by master perfumers, ensuring depth, character, and longevity.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-heart"></i></div>
+                    <h3>Personal Expression</h3>
+                    <p>We create scents that celebrate individuality — because your fragrance should be as unique as you are.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="journey-section">
+            <h2>Our Journey</h2>
+            <div class="journey-items">
+                <div class="journey-item">
+                    <div class="year">2018</div>
+                    <h4>The Beginning</h4>
+                    <p>MYKONOS launched with 5 signature scents</p>
+                </div>
+                <div class="journey-item">
+                    <div class="year">2020</div>
+                    <h4>Global Recognition</h4>
+                    <p>Expanded to international markets</p>
+                </div>
+                <div class="journey-item">
+                    <div class="year">2023</div>
+                    <h4>Sustainable Pledge</h4>
+                    <p>100% recyclable packaging</p>
+                </div>
+                <div class="journey-item">
+                    <div class="year">2025</div>
+                    <h4>Limited Edition Series</h4>
+                    <p>Exclusive artistic collaborations</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-col">
+                <h4>MYKONOS</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="product.html">Product</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Our Contact</h4>
+                <ul>
+                    <li>+62 857-8021-8514</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect With Us</h4>
+                <ul class="social-links">
+                    <li><a href="https://www.instagram.com/officialmykonos/"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    <li><a href="https://www.tiktok.com/@mykonosofficial"><i class="fab fa-tiktok"></i> Tiktok</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Get On The List</h4>
+                <div class="newsletter-mini">
+                    <p>Subscribe for new drops & offers</p>
+                    <div class="input-small">
+                        <input type="email" placeholder="Your email">
+                        <button>Submit</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="newsletter.js"></script>
+</body>
+</html>
